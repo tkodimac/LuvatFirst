@@ -1,5 +1,4 @@
 // Export pages
-export '/pages/homepage_old/homepage_old_widget.dart' show HomepageOldWidget;
 export '/pages/splash_screen/splash_screen_widget.dart' show SplashScreenWidget;
 export '/pages/age_gatescreen/age_gatescreen_widget.dart'
     show AgeGatescreenWidget;

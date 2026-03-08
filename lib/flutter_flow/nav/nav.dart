@@ -86,11 +86,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               : LoginpageolgWidget(),
         ),
         FFRoute(
-          name: HomepageOldWidget.routeName,
-          path: HomepageOldWidget.routePath,
-          builder: (context, params) => HomepageOldWidget(),
-        ),
-        FFRoute(
           name: SplashScreenWidget.routeName,
           path: SplashScreenWidget.routePath,
           builder: (context, params) => SplashScreenWidget(),
