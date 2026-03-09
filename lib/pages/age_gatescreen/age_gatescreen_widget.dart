@@ -3,8 +3,10 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'age_gatescreen_model.dart';
 export 'age_gatescreen_model.dart';
 
@@ -68,6 +70,8 @@ class _AgeGatescreenWidgetState extends State<AgeGatescreenWidget> {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<FFAppState>();
+
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -75,55 +79,71 @@ class _AgeGatescreenWidgetState extends State<AgeGatescreenWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: Color(0xFF0A0010),
+        backgroundColor: Color(0xFF1A0A2E),
         body: SafeArea(
           top: true,
-          child: Container(
-            width: double.infinity,
-            height: double.infinity,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Color(0xFF12002E), Color(0xFF06000F), Colors.black],
-                stops: [0.0, 0.5, 1.0],
-                begin: AlignmentDirectional(0.0, 1.0),
-                end: AlignmentDirectional(0, -1.0),
-              ),
-            ),
-            child: Stack(
-              children: [
-                Container(
-                  width: double.infinity,
-                  height: double.infinity,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Align(
-                        alignment: AlignmentDirectional(0.0, 0.0),
-                        child: Container(
-                          width: 200.0,
-                          height: 200.0,
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [Color(0x338B00FF), Colors.transparent],
-                              stops: [0.0, 1.0],
-                              begin: AlignmentDirectional(0.0, -1.0),
-                              end: AlignmentDirectional(0, 1.0),
-                            ),
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                      ),
+          child: Stack(
+            children: [
+              Container(
+                width: double.infinity,
+                height: double.infinity,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Color(0xFF1A0A2E),
+                      Color(0xFF0D0118),
+                      Colors.black
                     ],
+                    stops: [0.0, 0.6, 1.0],
+                    begin: AlignmentDirectional(0.0, 1.0),
+                    end: AlignmentDirectional(0, -1.0),
                   ),
                 ),
-                SingleChildScrollView(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Column(
+              ),
+              Opacity(
+                opacity: 0.4,
+                child: Container(
+                  width: double.infinity,
+                  height: double.infinity,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Color(0xFF4A0A7A), Colors.transparent],
+                      stops: [0.0, 0.5],
+                      begin: AlignmentDirectional(1.0, 0.0),
+                      end: AlignmentDirectional(-1.0, 0),
+                    ),
+                  ),
+                ),
+              ),
+              Opacity(
+                opacity: 0.6,
+                child: Align(
+                  alignment: AlignmentDirectional(0.0, -0.5),
+                  child: Container(
+                    width: 300.0,
+                    height: 300.0,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [Color(0x6B21A840), Colors.transparent],
+                        stops: [0.0, 1.0],
+                        begin: AlignmentDirectional(0.0, -1.0),
+                        end: AlignmentDirectional(0, 1.0),
+                      ),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
+              ),
+              SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.max,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 32.0),
+                      child: Column(
                         mainAxisSize: MainAxisSize.max,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
@@ -131,586 +151,745 @@ class _AgeGatescreenWidgetState extends State<AgeGatescreenWidget> {
                             mainAxisSize: MainAxisSize.max,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(
-                                Icons.favorite,
-                                color: Color(0xFFB44FFF),
-                                size: 22.0,
+                              Container(
+                                width: 32.0,
+                                height: 32.0,
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      Color(0xFF9333EA),
+                                      Color(0xFF6B21A8)
+                                    ],
+                                    stops: [0.0, 1.0],
+                                    begin: AlignmentDirectional(0.0, -1.0),
+                                    end: AlignmentDirectional(0, 1.0),
+                                  ),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Align(
+                                  alignment: AlignmentDirectional(0.0, 0.0),
+                                  child: Icon(
+                                    Icons.favorite_rounded,
+                                    color: Colors.white,
+                                    size: 18.0,
+                                  ),
+                                ),
                               ),
                               Text(
                                 'LoveAtFirst',
                                 style: FlutterFlowTheme.of(context)
-                                    .titleMedium
+                                    .headlineSmall
                                     .override(
-                                      font: GoogleFonts.interTight(
-                                        fontWeight: FontWeight.w600,
+                                      font: GoogleFonts.urbanist(
+                                        fontWeight: FontWeight.bold,
                                         fontStyle: FlutterFlowTheme.of(context)
-                                            .titleMedium
+                                            .headlineSmall
                                             .fontStyle,
                                       ),
-                                      color: Color(0xFFE8D5FF),
-                                      fontSize: 18.0,
+                                      color: Colors.white,
+                                      fontSize: 24.0,
                                       letterSpacing: 1.5,
-                                      fontWeight: FontWeight.w600,
+                                      fontWeight: FontWeight.bold,
                                       fontStyle: FlutterFlowTheme.of(context)
-                                          .titleMedium
+                                          .headlineSmall
                                           .fontStyle,
                                     ),
                               ),
                             ].divide(SizedBox(width: 8.0)),
                           ),
                           Container(
-                            width: 120.0,
-                            height: 1.0,
+                            width: 60.0,
+                            height: 2.0,
                             decoration: BoxDecoration(
-                              color: Color(0x44B44FFF),
+                              gradient: LinearGradient(
+                                colors: [
+                                  Color(0xFF9333EA),
+                                  Color(0xFFC084FC),
+                                  Color(0xFF9333EA)
+                                ],
+                                stops: [0.0, 0.5, 1.0],
+                                begin: AlignmentDirectional(0.0, -1.0),
+                                end: AlignmentDirectional(0, 1.0),
+                              ),
+                              borderRadius: BorderRadius.circular(2.0),
                             ),
                           ),
                         ].divide(SizedBox(height: 6.0)),
                       ),
-                      Padding(
-                        padding: EdgeInsetsDirectional.fromSTEB(
-                            24.0, 32.0, 24.0, 0.0),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.max,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Text(
-                              'How old are you?',
-                              textAlign: TextAlign.center,
-                              style: FlutterFlowTheme.of(context)
-                                  .displaySmall
-                                  .override(
-                                    font: GoogleFonts.interTight(
-                                      fontWeight: FontWeight.bold,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .displaySmall
-                                          .fontStyle,
-                                    ),
-                                    color: Colors.white,
-                                    fontSize: 32.0,
-                                    letterSpacing: 0.0,
+                    ),
+                    Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.max,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text(
+                            'How old are you?',
+                            textAlign: TextAlign.center,
+                            style: FlutterFlowTheme.of(context)
+                                .displaySmall
+                                .override(
+                                  font: GoogleFonts.urbanist(
                                     fontWeight: FontWeight.bold,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .displaySmall
                                         .fontStyle,
                                   ),
-                            ),
-                            Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
-                                  24.0, 0.0, 24.0, 0.0),
-                              child: Text(
-                                'We need to confirm you\'re 18+ for safety and privacy.',
+                                  color: Colors.white,
+                                  fontSize: 36.0,
+                                  letterSpacing: 0.0,
+                                  fontWeight: FontWeight.bold,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .displaySmall
+                                      .fontStyle,
+                                ),
+                          ),
+                          Text(
+                            'We need to confirm you\'re 18+ for\nsafety and privacy.',
+                            textAlign: TextAlign.center,
+                            style: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .override(
+                                  font: GoogleFonts.plusJakartaSans(
+                                    fontWeight: FontWeight.normal,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .fontStyle,
+                                  ),
+                                  color: Color(0xFFA78BCA),
+                                  fontSize: 14.0,
+                                  letterSpacing: 0.0,
+                                  fontWeight: FontWeight.normal,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .fontStyle,
+                                  lineHeight: 1.5,
+                                ),
+                          ),
+                        ].divide(SizedBox(height: 12.0)),
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsetsDirectional.fromSTEB(
+                          24.0, 28.0, 24.0, 28.0),
+                      child: Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: Color(0xFF1E0A3C),
+                          boxShadow: [
+                            BoxShadow(
+                              blurRadius: 30.0,
+                              color: Color(0x4D6B21A8),
+                              offset: Offset(
+                                0.0,
+                                8.0,
+                              ),
+                            )
+                          ],
+                          borderRadius: BorderRadius.circular(24.0),
+                          border: Border.all(
+                            color: Color(0x4D9333EA),
+                            width: 1.0,
+                          ),
+                        ),
+                        child: Padding(
+                          padding: EdgeInsets.all(16.0),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.max,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Text(
+                                'SELECT YOUR BIRTHDATE',
                                 textAlign: TextAlign.center,
                                 style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
+                                    .labelMedium
                                     .override(
-                                      font: GoogleFonts.inter(
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontWeight,
+                                      font: GoogleFonts.plusJakartaSans(
+                                        fontWeight: FontWeight.w600,
                                         fontStyle: FlutterFlowTheme.of(context)
-                                            .bodyMedium
+                                            .labelMedium
                                             .fontStyle,
                                       ),
-                                      color: Color(0xFFB0A0C0),
+                                      color: Color(0xFF9333EA),
                                       fontSize: 14.0,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontWeight,
+                                      letterSpacing: 2.0,
+                                      fontWeight: FontWeight.w600,
                                       fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
+                                          .labelMedium
                                           .fontStyle,
-                                      lineHeight: 1.5,
                                     ),
                               ),
-                            ),
-                          ].divide(SizedBox(height: 12.0)),
+                              Row(
+                                mainAxisSize: MainAxisSize.max,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Container(
+                                    width: 110.0,
+                                    height: 56.0,
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFF2D1052),
+                                      borderRadius: BorderRadius.circular(14.0),
+                                      border: Border.all(
+                                        color: Color(0xFF9333EA),
+                                        width: 1.5,
+                                      ),
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsets.all(16.0),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.max,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            'MONTH',
+                                            textAlign: TextAlign.center,
+                                            style: FlutterFlowTheme.of(context)
+                                                .labelSmall
+                                                .override(
+                                                  font: GoogleFonts
+                                                      .plusJakartaSans(
+                                                    fontWeight: FontWeight.w600,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .labelSmall
+                                                            .fontStyle,
+                                                  ),
+                                                  color: Color(0xFF7C3AED),
+                                                  fontSize: 12.0,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .labelSmall
+                                                          .fontStyle,
+                                                ),
+                                          ),
+                                          FlutterFlowDropDown<String>(
+                                            controller: _model
+                                                    .dropDownValueController1 ??=
+                                                FormFieldController<String>(
+                                              _model.dropDownValue1 ??=
+                                                  FFAppState()
+                                                      .birthDate
+                                                      ?.toString(),
+                                            ),
+                                            options: [
+                                              'January',
+                                              'February',
+                                              'March',
+                                              'April',
+                                              'May',
+                                              'June',
+                                              'July',
+                                              'August',
+                                              'September',
+                                              'October',
+                                              'November',
+                                              'December'
+                                            ],
+                                            onChanged: (val) => safeSetState(
+                                                () => _model.dropDownValue1 =
+                                                    val),
+                                            width: 100.0,
+                                            height: 32.0,
+                                            textStyle: FlutterFlowTheme.of(
+                                                    context)
+                                                .bodyMedium
+                                                .override(
+                                                  font: GoogleFonts
+                                                      .plusJakartaSans(
+                                                    fontWeight: FontWeight.w600,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontStyle,
+                                                  ),
+                                                  color: Colors.white,
+                                                  fontSize: 14.0,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                            hintText: 'Jan',
+                                            icon: Icon(
+                                              Icons.keyboard_arrow_down_rounded,
+                                              color: Color(0xFF9333EA),
+                                              size: 16.0,
+                                            ),
+                                            fillColor: Colors.transparent,
+                                            elevation: 0.0,
+                                            borderColor: Colors.transparent,
+                                            borderWidth: 0.0,
+                                            borderRadius: 8.0,
+                                            margin:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    0.0, 0.0, 0.0, 0.0),
+                                            hidesUnderline: true,
+                                            isSearchable: false,
+                                            isMultiSelect: false,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  Container(
+                                    width: 80.0,
+                                    height: 56.0,
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFF2D1052),
+                                      borderRadius: BorderRadius.circular(14.0),
+                                      border: Border.all(
+                                        color: Color(0xFF9333EA),
+                                        width: 1.5,
+                                      ),
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsets.all(16.0),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.max,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            'DAY',
+                                            textAlign: TextAlign.center,
+                                            style: FlutterFlowTheme.of(context)
+                                                .labelSmall
+                                                .override(
+                                                  font: GoogleFonts
+                                                      .plusJakartaSans(
+                                                    fontWeight: FontWeight.w600,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .labelSmall
+                                                            .fontStyle,
+                                                  ),
+                                                  color: Color(0xFF7C3AED),
+                                                  fontSize: 12.0,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .labelSmall
+                                                          .fontStyle,
+                                                ),
+                                          ),
+                                          FlutterFlowDropDown<String>(
+                                            controller: _model
+                                                    .dropDownValueController2 ??=
+                                                FormFieldController<String>(
+                                              _model.dropDownValue2 ??=
+                                                  FFAppState()
+                                                      .birthDate
+                                                      ?.toString(),
+                                            ),
+                                            options: [
+                                              '01',
+                                              '02',
+                                              '03',
+                                              '04',
+                                              '05',
+                                              '10',
+                                              '15',
+                                              '20',
+                                              '25',
+                                              '28',
+                                              '29',
+                                              '30',
+                                              '31'
+                                            ],
+                                            onChanged: (val) => safeSetState(
+                                                () => _model.dropDownValue2 =
+                                                    val),
+                                            width: 70.0,
+                                            height: 32.0,
+                                            textStyle: FlutterFlowTheme.of(
+                                                    context)
+                                                .bodyMedium
+                                                .override(
+                                                  font: GoogleFonts
+                                                      .plusJakartaSans(
+                                                    fontWeight: FontWeight.w600,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontStyle,
+                                                  ),
+                                                  color: Colors.white,
+                                                  fontSize: 14.0,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                            hintText: '01',
+                                            icon: Icon(
+                                              Icons.keyboard_arrow_down_rounded,
+                                              color: Color(0xFF9333EA),
+                                              size: 16.0,
+                                            ),
+                                            fillColor: Colors.transparent,
+                                            elevation: 0.0,
+                                            borderColor: Colors.transparent,
+                                            borderWidth: 0.0,
+                                            borderRadius: 8.0,
+                                            margin:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    0.0, 0.0, 0.0, 0.0),
+                                            hidesUnderline: true,
+                                            isSearchable: false,
+                                            isMultiSelect: false,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  Container(
+                                    width: 90.0,
+                                    height: 56.0,
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFF2D1052),
+                                      borderRadius: BorderRadius.circular(14.0),
+                                      border: Border.all(
+                                        color: Color(0xFF9333EA),
+                                        width: 1.5,
+                                      ),
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsets.all(16.0),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.max,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            'YEAR',
+                                            textAlign: TextAlign.center,
+                                            style: FlutterFlowTheme.of(context)
+                                                .labelSmall
+                                                .override(
+                                                  font: GoogleFonts
+                                                      .plusJakartaSans(
+                                                    fontWeight: FontWeight.w600,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .labelSmall
+                                                            .fontStyle,
+                                                  ),
+                                                  color: Color(0xFF7C3AED),
+                                                  fontSize: 12.0,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .labelSmall
+                                                          .fontStyle,
+                                                ),
+                                          ),
+                                          FlutterFlowDropDown<String>(
+                                            controller: _model
+                                                    .dropDownValueController3 ??=
+                                                FormFieldController<String>(
+                                              _model.dropDownValue3 ??=
+                                                  FFAppState()
+                                                      .birthDate
+                                                      ?.toString(),
+                                            ),
+                                            options: [
+                                              '2006',
+                                              '2005',
+                                              '2004',
+                                              '2003',
+                                              '2002',
+                                              '2001',
+                                              '2000',
+                                              '1999',
+                                              '1998',
+                                              '1995',
+                                              '1990',
+                                              '1985',
+                                              '1980'
+                                            ],
+                                            onChanged: (val) => safeSetState(
+                                                () => _model.dropDownValue3 =
+                                                    val),
+                                            width: 80.0,
+                                            height: 32.0,
+                                            textStyle: FlutterFlowTheme.of(
+                                                    context)
+                                                .bodyMedium
+                                                .override(
+                                                  font: GoogleFonts
+                                                      .plusJakartaSans(
+                                                    fontWeight: FontWeight.w600,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontStyle,
+                                                  ),
+                                                  color: Colors.white,
+                                                  fontSize: 14.0,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                            hintText: '2000',
+                                            icon: Icon(
+                                              Icons.keyboard_arrow_down_rounded,
+                                              color: Color(0xFF9333EA),
+                                              size: 16.0,
+                                            ),
+                                            fillColor: Colors.transparent,
+                                            elevation: 0.0,
+                                            borderColor: Colors.transparent,
+                                            borderWidth: 0.0,
+                                            borderRadius: 8.0,
+                                            margin:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    0.0, 0.0, 0.0, 0.0),
+                                            hidesUnderline: true,
+                                            isSearchable: false,
+                                            isMultiSelect: false,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ].divide(SizedBox(width: 8.0)),
+                              ),
+                              Divider(
+                                height: 1.0,
+                                thickness: 1.0,
+                                color: Color(0x339333EA),
+                              ),
+                              Row(
+                                mainAxisSize: MainAxisSize.max,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.lock_rounded,
+                                    color: Color(0xFF9333EA),
+                                    size: 16.0,
+                                  ),
+                                  Text(
+                                    'Your birthdate is private and secure.',
+                                    textAlign: TextAlign.center,
+                                    style: FlutterFlowTheme.of(context)
+                                        .labelSmall
+                                        .override(
+                                          font: GoogleFonts.plusJakartaSans(
+                                            fontWeight: FontWeight.normal,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelSmall
+                                                    .fontStyle,
+                                          ),
+                                          color: Color(0xFF7C6A9E),
+                                          fontSize: 12.0,
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.normal,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .labelSmall
+                                                  .fontStyle,
+                                        ),
+                                  ),
+                                ].divide(SizedBox(width: 8.0)),
+                              ),
+                            ].divide(SizedBox(height: 20.0)),
+                          ),
                         ),
                       ),
-                      Padding(
-                        padding: EdgeInsetsDirectional.fromSTEB(
-                            24.0, 28.0, 24.0, 28.0),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(24.0),
-                          child: Container(
+                    ),
+                    Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(24.0, 8.0, 24.0, 0.0),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.max,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Container(
                             width: double.infinity,
+                            height: 56.0,
                             decoration: BoxDecoration(
-                              color: Color(0xFF1A0030),
                               boxShadow: [
                                 BoxShadow(
-                                  blurRadius: 24.0,
-                                  color: Color(0x33B44FFF),
+                                  blurRadius: 20.0,
+                                  color: Color(0x809333EA),
                                   offset: Offset(
                                     0.0,
                                     4.0,
                                   ),
                                 )
                               ],
-                              borderRadius: BorderRadius.circular(24.0),
+                              gradient: LinearGradient(
+                                colors: [
+                                  Color(0xFF9333EA),
+                                  Color(0xFF7C3AED),
+                                  Color(0xFF6D28D9)
+                                ],
+                                stops: [0.0, 0.5, 1.0],
+                                begin: AlignmentDirectional(1.0, 1.0),
+                                end: AlignmentDirectional(-1.0, -1.0),
+                              ),
+                              borderRadius: BorderRadius.circular(28.0),
+                            ),
+                            child: FFButtonWidget(
+                              onPressed: () async {
+                                context
+                                    .pushNamed(FaceVerifypageWidget.routeName);
+                              },
+                              text: 'Continue',
+                              options: FFButtonOptions(
+                                width: double.infinity,
+                                height: 56.0,
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    24.0, 0.0, 24.0, 0.0),
+                                iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                color: Colors.transparent,
+                                textStyle: FlutterFlowTheme.of(context)
+                                    .titleMedium
+                                    .override(
+                                      font: GoogleFonts.plusJakartaSans(
+                                        fontWeight: FontWeight.bold,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .titleMedium
+                                            .fontStyle,
+                                      ),
+                                      color: Colors.white,
+                                      fontSize: 18.0,
+                                      letterSpacing: 1.0,
+                                      fontWeight: FontWeight.bold,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .titleMedium
+                                          .fontStyle,
+                                    ),
+                                elevation: 0.0,
+                                borderSide: BorderSide(
+                                  color: Colors.transparent,
+                                  width: 0.0,
+                                ),
+                                borderRadius: BorderRadius.circular(28.0),
+                              ),
+                            ),
+                          ),
+                          Container(
+                            width: double.infinity,
+                            height: 44.0,
+                            decoration: BoxDecoration(
+                              color: Color(0x33E53935),
+                              borderRadius: BorderRadius.circular(22.0),
                               border: Border.all(
-                                color: Color(0x44B44FFF),
+                                color: Color(0x66E53935),
                                 width: 1.0,
                               ),
                             ),
                             child: Padding(
-                              padding: EdgeInsets.all(16.0),
-                              child: Column(
-                                key: ValueKey('bin'),
+                              padding: EdgeInsets.all(12.0),
+                              child: Row(
                                 mainAxisSize: MainAxisSize.max,
-                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  FlutterFlowDropDown<String>(
-                                    controller:
-                                        _model.dropDownValueController1 ??=
-                                            FormFieldController<String>(null),
-                                    options: [
-                                      '1',
-                                      '2',
-                                      '3',
-                                      '4',
-                                      '5',
-                                      '6',
-                                      '7',
-                                      '8',
-                                      '9',
-                                      '10',
-                                      '11',
-                                      '12',
-                                      '13',
-                                      '14',
-                                      '15',
-                                      '16',
-                                      '17',
-                                      '18',
-                                      '19',
-                                      '20',
-                                      '21',
-                                      '22',
-                                      '23',
-                                      '24',
-                                      '25',
-                                      '26',
-                                      '27',
-                                      '28',
-                                      '29',
-                                      '30',
-                                      '31'
-                                    ],
-                                    onChanged: (val) => safeSetState(
-                                        () => _model.dropDownValue1 = val),
-                                    width: 80.0,
-                                    height: 56.0,
-                                    textStyle: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight: FontWeight.w600,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontStyle,
-                                          ),
-                                          color: Colors.white,
-                                          fontSize: 16.0,
-                                          letterSpacing: 0.0,
-                                          fontWeight: FontWeight.w600,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontStyle,
-                                        ),
-                                    hintText: 'Day',
-                                    icon: Icon(
-                                      Icons.keyboard_arrow_down_rounded,
-                                      color: Color(0xFFB44FFF),
-                                      size: 16.0,
-                                    ),
-                                    fillColor: Colors.transparent,
-                                    elevation: 0.0,
-                                    borderColor: Colors.transparent,
-                                    borderWidth: 0.0,
-                                    borderRadius: 14.0,
-                                    margin: EdgeInsetsDirectional.fromSTEB(
-                                        0.0, 0.0, 0.0, 0.0),
-                                    hidesUnderline: true,
-                                    isSearchable: false,
-                                    isMultiSelect: false,
+                                  Icon(
+                                    Icons.error_outline_rounded,
+                                    color: Color(0xFFEF4444),
+                                    size: 16.0,
                                   ),
                                   Text(
-                                    'DATE OF BIRTH',
-                                    style: FlutterFlowTheme.of(context)
-                                        .labelMedium
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight: FontWeight.bold,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .labelMedium
-                                                    .fontStyle,
-                                          ),
-                                          color: Color(0xFFB44FFF),
-                                          fontSize: 11.0,
-                                          letterSpacing: 2.0,
-                                          fontWeight: FontWeight.bold,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelMedium
-                                                  .fontStyle,
-                                        ),
-                                  ),
-                                  Row(
-                                    mainAxisSize: MainAxisSize.max,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        width: 100.0,
-                                        height: 56.0,
-                                        decoration: BoxDecoration(
-                                          color: Color(0xFF250040),
-                                          borderRadius:
-                                              BorderRadius.circular(14.0),
-                                          border: Border.all(
-                                            color: Color(0x66B44FFF),
-                                            width: 1.0,
-                                          ),
-                                        ),
-                                        child: FlutterFlowDropDown<String>(
-                                          controller: _model
-                                                  .dropDownValueController2 ??=
-                                              FormFieldController<String>(null),
-                                          options: [
-                                            'January',
-                                            'February',
-                                            'March',
-                                            'April',
-                                            'May',
-                                            'June',
-                                            'July',
-                                            'August',
-                                            'September',
-                                            'October',
-                                            'November',
-                                            'December'
-                                          ],
-                                          onChanged: (val) => safeSetState(() =>
-                                              _model.dropDownValue2 = val),
-                                          width: 100.0,
-                                          height: 56.0,
-                                          textStyle: FlutterFlowTheme.of(
-                                                  context)
-                                              .bodyMedium
-                                              .override(
-                                                font: GoogleFonts.inter(
-                                                  fontWeight: FontWeight.w600,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                                color: Colors.white,
-                                                fontSize: 16.0,
-                                                letterSpacing: 0.0,
-                                                fontWeight: FontWeight.w600,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontStyle,
-                                              ),
-                                          hintText: 'Month',
-                                          icon: Icon(
-                                            Icons.keyboard_arrow_down_rounded,
-                                            color: Color(0xFFB44FFF),
-                                            size: 16.0,
-                                          ),
-                                          fillColor: Colors.transparent,
-                                          elevation: 0.0,
-                                          borderColor: Colors.transparent,
-                                          borderWidth: 0.0,
-                                          borderRadius: 14.0,
-                                          margin:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 0.0, 0.0, 0.0),
-                                          hidesUnderline: true,
-                                          isSearchable: false,
-                                          isMultiSelect: false,
-                                        ),
-                                      ),
-                                      Container(
-                                        width: 80.0,
-                                        height: 56.0,
-                                        decoration: BoxDecoration(
-                                          color: Color(0xFF250040),
-                                          borderRadius:
-                                              BorderRadius.circular(14.0),
-                                          border: Border.all(
-                                            color: Color(0x66B44FFF),
-                                            width: 1.0,
-                                          ),
-                                        ),
-                                      ),
-                                      Container(
-                                        width: 90.0,
-                                        height: 56.0,
-                                        decoration: BoxDecoration(
-                                          color: Color(0xFF250040),
-                                          borderRadius:
-                                              BorderRadius.circular(14.0),
-                                          border: Border.all(
-                                            color: Color(0x66B44FFF),
-                                            width: 1.0,
-                                          ),
-                                        ),
-                                        child: FlutterFlowDropDown<String>(
-                                          controller: _model
-                                                  .dropDownValueController3 ??=
-                                              FormFieldController<String>(null),
-                                          options: [
-                                            '2006',
-                                            '2005',
-                                            '2004',
-                                            '2003',
-                                            '2002',
-                                            '2001',
-                                            '2000',
-                                            '1999',
-                                            '1998',
-                                            '1997',
-                                            '1996',
-                                            '1995',
-                                            '1990',
-                                            '1985',
-                                            '1980',
-                                            '1975',
-                                            '1970'
-                                          ],
-                                          onChanged: (val) => safeSetState(() =>
-                                              _model.dropDownValue3 = val),
-                                          width: 90.0,
-                                          height: 56.0,
-                                          textStyle: FlutterFlowTheme.of(
-                                                  context)
-                                              .bodyMedium
-                                              .override(
-                                                font: GoogleFonts.inter(
-                                                  fontWeight: FontWeight.w600,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                                color: Colors.white,
-                                                fontSize: 16.0,
-                                                letterSpacing: 0.0,
-                                                fontWeight: FontWeight.w600,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontStyle,
-                                              ),
-                                          hintText: 'Year',
-                                          icon: Icon(
-                                            Icons.keyboard_arrow_down_rounded,
-                                            color: Color(0xFFB44FFF),
-                                            size: 16.0,
-                                          ),
-                                          fillColor: Colors.transparent,
-                                          elevation: 0.0,
-                                          borderColor: Colors.transparent,
-                                          borderWidth: 0.0,
-                                          borderRadius: 14.0,
-                                          margin:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 0.0, 0.0, 0.0),
-                                          hidesUnderline: true,
-                                          isSearchable: false,
-                                          isMultiSelect: false,
-                                        ),
-                                      ),
-                                    ].divide(SizedBox(width: 8.0)),
-                                  ),
-                                ].divide(SizedBox(height: 20.0)),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsetsDirectional.fromSTEB(
-                            24.0, 14.0, 24.0, 14.0),
-                        child: Container(
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            color: Color(0x22FF2020),
-                            borderRadius: BorderRadius.circular(16.0),
-                            border: Border.all(
-                              color: Color(0x88FF4444),
-                              width: 1.0,
-                            ),
-                          ),
-                          child: Padding(
-                            padding: EdgeInsets.all(12.0),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.error_outline,
-                                  color: Color(0xFFFF6060),
-                                  size: 18.0,
-                                ),
-                                Expanded(
-                                  child: Text(
                                     'Sorry, you must be 18 or older to use this app.',
                                     textAlign: TextAlign.center,
                                     style: FlutterFlowTheme.of(context)
-                                        .bodyMedium
+                                        .bodySmall
                                         .override(
-                                          font: GoogleFonts.inter(
+                                          font: GoogleFonts.plusJakartaSans(
                                             fontWeight: FontWeight.w500,
                                             fontStyle:
                                                 FlutterFlowTheme.of(context)
-                                                    .bodyMedium
+                                                    .bodySmall
                                                     .fontStyle,
                                           ),
-                                          color: Color(0xFFFF6060),
-                                          fontSize: 13.0,
+                                          color: Color(0xFFEF4444),
+                                          fontSize: 12.0,
                                           letterSpacing: 0.0,
                                           fontWeight: FontWeight.w500,
                                           fontStyle:
                                               FlutterFlowTheme.of(context)
-                                                  .bodyMedium
+                                                  .bodySmall
                                                   .fontStyle,
                                         ),
                                   ),
-                                ),
-                              ].divide(SizedBox(width: 10.0)),
+                                ].divide(SizedBox(width: 8.0)),
+                              ),
                             ),
                           ),
-                        ),
+                        ].divide(SizedBox(height: 16.0)),
                       ),
-                      Padding(
-                        padding: EdgeInsetsDirectional.fromSTEB(
-                            24.0, 8.0, 24.0, 0.0),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.max,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Container(
-                              width: double.infinity,
-                              height: 56.0,
-                              decoration: BoxDecoration(
-                                boxShadow: [
-                                  BoxShadow(
-                                    blurRadius: 20.0,
-                                    color: Color(0x66B44FFF),
-                                    offset: Offset(
-                                      0.0,
-                                      6.0,
-                                    ),
-                                  )
-                                ],
-                                gradient: LinearGradient(
-                                  colors: [
-                                    Color(0xFFB44FFF),
-                                    Color(0xFF7A00CC)
-                                  ],
-                                  stops: [0.0, 1.0],
-                                  begin: AlignmentDirectional(1.0, 1.0),
-                                  end: AlignmentDirectional(-1.0, -1.0),
-                                ),
-                                borderRadius: BorderRadius.circular(28.0),
-                              ),
-                              child: FFButtonWidget(
-                                onPressed: () {
-                                  print('Button pressed ...');
-                                },
-                                text: 'Continue',
-                                options: FFButtonOptions(
-                                  width: double.infinity,
-                                  height: 56.0,
-                                  padding: EdgeInsets.all(8.0),
-                                  iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 0.0, 0.0, 0.0),
-                                  color: Colors.transparent,
-                                  textStyle: FlutterFlowTheme.of(context)
-                                      .titleSmall
-                                      .override(
-                                        font: GoogleFonts.interTight(
-                                          fontWeight: FontWeight.bold,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontStyle,
-                                        ),
-                                        color: Colors.white,
-                                        fontSize: 16.0,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FontWeight.bold,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontStyle,
-                                      ),
-                                  elevation: 0.0,
-                                  borderSide: BorderSide(
-                                    color: Colors.transparent,
-                                    width: 0.0,
+                    ),
+                    Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(24.0, 4.0, 24.0, 0.0),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.shield_outlined,
+                            color: Color(0xFF6B4FA0),
+                            size: 14.0,
+                          ),
+                          Text(
+                            'Age-verified. Safe. Secure.',
+                            style: FlutterFlowTheme.of(context)
+                                .labelSmall
+                                .override(
+                                  font: GoogleFonts.plusJakartaSans(
+                                    fontWeight: FontWeight.normal,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .labelSmall
+                                        .fontStyle,
                                   ),
-                                  borderRadius: BorderRadius.circular(28.0),
+                                  color: Color(0xFF6B4FA0),
+                                  fontSize: 12.0,
+                                  letterSpacing: 0.5,
+                                  fontWeight: FontWeight.normal,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .labelSmall
+                                      .fontStyle,
                                 ),
-                              ),
-                            ),
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.lock_outline,
-                                  color: Color(0xFF7A6A8A),
-                                  size: 14.0,
-                                ),
-                                Text(
-                                  'Your birthdate is private and secure.',
-                                  textAlign: TextAlign.center,
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodySmall
-                                      .override(
-                                        font: GoogleFonts.inter(
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodySmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodySmall
-                                                  .fontStyle,
-                                        ),
-                                        color: Color(0xFF7A6A8A),
-                                        fontSize: 12.0,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .bodySmall
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .bodySmall
-                                            .fontStyle,
-                                      ),
-                                ),
-                              ].divide(SizedBox(width: 6.0)),
-                            ),
-                          ].divide(SizedBox(height: 14.0)),
-                        ),
+                          ),
+                        ].divide(SizedBox(width: 6.0)),
                       ),
-                    ]
-                        .divide(SizedBox(height: 0.0))
-                        .addToStart(SizedBox(height: 40.0))
-                        .addToEnd(SizedBox(height: 40.0)),
-                  ),
+                    ),
+                  ]
+                      .divide(SizedBox(height: 0.0))
+                      .addToStart(SizedBox(height: 40.0))
+                      .addToEnd(SizedBox(height: 40.0)),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

@@ -91,11 +91,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => SplashScreenWidget(),
         ),
         FFRoute(
-          name: AgeGatescreenWidget.routeName,
-          path: AgeGatescreenWidget.routePath,
-          builder: (context, params) => AgeGatescreenWidget(),
-        ),
-        FFRoute(
           name: FaceVerifypageWidget.routeName,
           path: FaceVerifypageWidget.routePath,
           builder: (context, params) => FaceVerifypageWidget(),
@@ -104,11 +99,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: LobbyNearbyMatchesdetailscreenWidget.routeName,
           path: LobbyNearbyMatchesdetailscreenWidget.routePath,
           builder: (context, params) => LobbyNearbyMatchesdetailscreenWidget(),
-        ),
-        FFRoute(
-          name: BlushRevealPageRWidget.routeName,
-          path: BlushRevealPageRWidget.routePath,
-          builder: (context, params) => BlushRevealPageRWidget(),
         ),
         FFRoute(
           name: BlushRevealPageWidget.routeName,
@@ -134,6 +124,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: LoginpageolgWidget.routeName,
           path: LoginpageolgWidget.routePath,
           builder: (context, params) => LoginpageolgWidget(),
+        ),
+        FFRoute(
+          name: AgeGatescreenWidget.routeName,
+          path: AgeGatescreenWidget.routePath,
+          builder: (context, params) => AgeGatescreenWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
