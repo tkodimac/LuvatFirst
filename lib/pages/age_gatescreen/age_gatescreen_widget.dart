@@ -3,7 +3,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
-import '/index.dart';
+import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -41,7 +41,14 @@ export 'age_gatescreen_model.dart';
 ///
 /// Keep layout minimal, romantic, mysterious premium dark UI.
 class AgeGatescreenWidget extends StatefulWidget {
-  const AgeGatescreenWidget({super.key});
+  const AgeGatescreenWidget({
+    super.key,
+    required this.birthDate,
+    required this.context,
+  });
+
+  final DateTime? birthDate;
+  final String? context;
 
   static String routeName = 'AgeGatescreen';
   static String routePath = '/ageGatescreen';
@@ -59,6 +66,8 @@ class _AgeGatescreenWidgetState extends State<AgeGatescreenWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => AgeGatescreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -757,9 +766,10 @@ class _AgeGatescreenWidgetState extends State<AgeGatescreenWidget> {
                               borderRadius: BorderRadius.circular(28.0),
                             ),
                             child: FFButtonWidget(
-                              onPressed: () async {
-                                context
-                                    .pushNamed(FaceVerifypageWidget.routeName);
+                              key: ValueKey(
+                                  functions.calculateAgeAndNavigate()!),
+                              onPressed: () {
+                                print('Button pressed ...');
                               },
                               text: 'Continue',
                               options: FFButtonOptions(

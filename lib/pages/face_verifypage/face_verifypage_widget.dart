@@ -56,6 +56,8 @@ class _FaceVerifypageWidgetState extends State<FaceVerifypageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => FaceVerifypageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

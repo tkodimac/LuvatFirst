@@ -55,6 +55,8 @@ class _ChatScreenWidgetState extends State<ChatScreenWidget> {
 
     _model.textController ??= TextEditingController();
     _model.textFieldFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -130,7 +132,9 @@ class _ChatScreenWidgetState extends State<ChatScreenWidget> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(24.0),
                           child: Image.network(
-                            'https://images.unsplash.com/photo-1707661553213-df6e18dd54ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5Mzc3Mjh8&ixlib=rb-4.1.0&q=80&w=1080',
+                            getCORSProxyUrl(
+                              'https://images.unsplash.com/photo-1707661553213-df6e18dd54ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5Mzc3Mjh8&ixlib=rb-4.1.0&q=80&w=1080',
+                            ),
                             width: 48.0,
                             height: 48.0,
                             fit: BoxFit.cover,
@@ -386,7 +390,9 @@ class _ChatScreenWidgetState extends State<ChatScreenWidget> {
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(22.0),
                                       child: Image.network(
-                                        'https://images.unsplash.com/photo-1566038674159-a1909e6da67b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5Mzc3Mjh8&ixlib=rb-4.1.0&q=80&w=1080',
+                                        getCORSProxyUrl(
+                                          'https://images.unsplash.com/photo-1566038674159-a1909e6da67b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5Mzc3Mjh8&ixlib=rb-4.1.0&q=80&w=1080',
+                                        ),
                                         width: 44.0,
                                         height: 44.0,
                                         fit: BoxFit.cover,
@@ -625,7 +631,9 @@ class _ChatScreenWidgetState extends State<ChatScreenWidget> {
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(22.0),
                                       child: Image.network(
-                                        'https://images.unsplash.com/photo-1497460932449-b9099695e195?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5Mzc3Mjh8&ixlib=rb-4.1.0&q=80&w=1080',
+                                        getCORSProxyUrl(
+                                          'https://images.unsplash.com/photo-1497460932449-b9099695e195?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5Mzc3Mjh8&ixlib=rb-4.1.0&q=80&w=1080',
+                                        ),
                                         width: 44.0,
                                         height: 44.0,
                                         fit: BoxFit.cover,
@@ -864,7 +872,9 @@ class _ChatScreenWidgetState extends State<ChatScreenWidget> {
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(22.0),
                                       child: Image.network(
-                                        'https://images.unsplash.com/photo-1610390281226-5096e58d39b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5Mzc3Mjh8&ixlib=rb-4.1.0&q=80&w=1080',
+                                        getCORSProxyUrl(
+                                          'https://images.unsplash.com/photo-1610390281226-5096e58d39b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5Mzc3Mjh8&ixlib=rb-4.1.0&q=80&w=1080',
+                                        ),
                                         width: 44.0,
                                         height: 44.0,
                                         fit: BoxFit.cover,

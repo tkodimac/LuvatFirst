@@ -50,6 +50,8 @@ class _PaywallModalWidgetState extends State<PaywallModalWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => PaywallModalModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

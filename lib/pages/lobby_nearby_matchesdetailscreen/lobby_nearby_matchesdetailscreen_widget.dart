@@ -54,6 +54,8 @@ class _LobbyNearbyMatchesdetailscreenWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => LobbyNearbyMatchesdetailscreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -293,7 +295,9 @@ class _LobbyNearbyMatchesdetailscreenWidgetState
                                       shape: BoxShape.circle,
                                     ),
                                     child: Image.network(
-                                      'https://images.unsplash.com/photo-1617992810192-298fb6873ab5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5MzQ2NTd8&ixlib=rb-4.1.0&q=80&w=1080',
+                                      getCORSProxyUrl(
+                                        'https://images.unsplash.com/photo-1617992810192-298fb6873ab5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5MzQ2NTd8&ixlib=rb-4.1.0&q=80&w=1080',
+                                      ),
                                       fit: BoxFit.cover,
                                     ),
                                   ),
@@ -632,7 +636,9 @@ class _LobbyNearbyMatchesdetailscreenWidgetState
                                               borderRadius:
                                                   BorderRadius.circular(0.0),
                                               child: Image.network(
-                                                'https://images.unsplash.com/photo-1597647588325-daa7e994b63b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5MzQ2NTh8&ixlib=rb-4.1.0&q=80&w=1080',
+                                                getCORSProxyUrl(
+                                                  'https://images.unsplash.com/photo-1597647588325-daa7e994b63b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5MzQ2NTh8&ixlib=rb-4.1.0&q=80&w=1080',
+                                                ),
                                                 width: double.infinity,
                                                 height: 240.0,
                                                 fit: BoxFit.cover,
@@ -1005,7 +1011,9 @@ class _LobbyNearbyMatchesdetailscreenWidgetState
                                             borderRadius:
                                                 BorderRadius.circular(0.0),
                                             child: Image.network(
-                                              'https://images.unsplash.com/photo-1743181150340-93fa8db4a12b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5MzQ2NTh8&ixlib=rb-4.1.0&q=80&w=1080',
+                                              getCORSProxyUrl(
+                                                'https://images.unsplash.com/photo-1743181150340-93fa8db4a12b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5MzQ2NTh8&ixlib=rb-4.1.0&q=80&w=1080',
+                                              ),
                                               width: double.infinity,
                                               height: 180.0,
                                               fit: BoxFit.cover,
@@ -1233,7 +1241,9 @@ class _LobbyNearbyMatchesdetailscreenWidgetState
                                             borderRadius:
                                                 BorderRadius.circular(0.0),
                                             child: Image.network(
-                                              'https://images.unsplash.com/photo-1661851896711-a0f5460f413f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5MzQ2NTh8&ixlib=rb-4.1.0&q=80&w=1080',
+                                              getCORSProxyUrl(
+                                                'https://images.unsplash.com/photo-1661851896711-a0f5460f413f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5MzQ2NTh8&ixlib=rb-4.1.0&q=80&w=1080',
+                                              ),
                                               width: double.infinity,
                                               height: 180.0,
                                               fit: BoxFit.cover,

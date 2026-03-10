@@ -54,6 +54,8 @@ class _BlushRevealPageWidgetState extends State<BlushRevealPageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => BlushRevealPageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -244,8 +246,9 @@ class _BlushRevealPageWidgetState extends State<BlushRevealPageWidget> {
                                             Duration(milliseconds: 0),
                                         fadeOutDuration:
                                             Duration(milliseconds: 0),
-                                        imageUrl:
-                                            'https://images.unsplash.com/photo-1738859383401-ec380f7289ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5MzY1MTR8&ixlib=rb-4.1.0&q=80&w=1080',
+                                        imageUrl: getCORSProxyUrl(
+                                          'https://images.unsplash.com/photo-1738859383401-ec380f7289ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzI5MzY1MTR8&ixlib=rb-4.1.0&q=80&w=1080',
+                                        ),
                                         width: 180.0,
                                         height: 180.0,
                                         fit: BoxFit.cover,

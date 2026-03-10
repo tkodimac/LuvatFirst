@@ -88,6 +88,8 @@ class _SplashScreenWidgetState extends State<SplashScreenWidget>
           !anim.applyInitialState),
       this,
     );
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

@@ -128,7 +128,16 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: AgeGatescreenWidget.routeName,
           path: AgeGatescreenWidget.routePath,
-          builder: (context, params) => AgeGatescreenWidget(),
+          builder: (context, params) => AgeGatescreenWidget(
+            birthDate: params.getParam(
+              'birthDate',
+              ParamType.DateTime,
+            ),
+            context: params.getParam(
+              'context',
+              ParamType.String,
+            ),
+          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

@@ -370,6 +370,9 @@ extension StatefulWidgetExtensions on State<StatefulWidget> {
   }
 }
 
+String getCORSProxyUrl(String path) =>
+    kIsWeb ? 'https://github.com/tkodimac/LuvatFirst.git/$path' : path;
+
 // For iOS 16 and below, set the status bar color to match the app's theme.
 // https://github.com/flutter/flutter/issues/41067
 Brightness? _lastBrightness;
